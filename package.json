@@ -1,0 +1,20 @@
+{
+  "name": "poker-performance-testing",
+  "version": "1.0.0",
+  "description": "k6 performance tests with TypeScript and loading profile",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "k6 run --compatibility-mode=experimental_enhanced src/load.ts",
+    "test:poker": "k6 run --compatibility-mode=experimental_enhanced src/poker/fps-poker-load.ts",
+    "test:compiled": "npm run build && k6 run dist/load.js",
+    "build": "esbuild src/load.ts --bundle --outfile=dist/load.js --format=esm --target=es2020 --external:k6",
+    "build:poker": "esbuild src/poker/fps-poker-load.ts --bundle --outfile=dist/fps-poker-load.js --format=esm --target=es2020 --external:k6",
+    "report:pdf": "node scripts/html-to-pdf.js"
+  },
+  "devDependencies": {
+    "@types/k6": "^0.57.0",
+    "esbuild": "^0.24.0",
+    "puppeteer": "^24.37.5",
+    "typescript": "^5.6.0"
+  }
+}
