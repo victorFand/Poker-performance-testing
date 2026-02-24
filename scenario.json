@@ -1,0 +1,101 @@
+{
+  "scenarios": [
+    {
+      "name": "poker",
+      "thresholds": {
+        "http_req_duration": ["p(95)<2000"],
+        "http_req_failed": ["rate<0.1"]
+      },
+      "steps": [
+        {
+          "name": "allocate_session",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fsm/api/v1/allocateSession",
+            "params": {},
+            "headers": { "Content-Type": "application/json" },
+            "expectedStatusCodes": [200]
+          }
+        },
+        {
+          "name": "get_balance",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/balance",
+            "params": {},
+            "headers": { "Content-Type": "application/json" },
+            "expectedStatusCodes": [200]
+          }
+        },
+        {
+          "name": "buyin_chips",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/cash/adjust-chips",
+            "params": {},
+            "headers": { "Content-Type": "application/json" },
+            "expectedStatusCodes": [200]
+          }
+        },
+        {
+          "name": "leave_table",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/cash/leave-table",
+            "params": {},
+            "headers": { "Content-Type": "application/json" },
+            "expectedStatusCodes": [200]
+          }
+        },
+        {
+          "name": "credit_funds",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/credit-funds",
+            "params": {},
+            "headers": { "Content-Type": "application/json" },
+            "expectedStatusCodes": [200]
+          }
+        },
+        {
+          "name": "tournament_buyin",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/tournament/buy-in",
+            "params": {},
+            "headers": { "Content-Type": "application/json" },
+            "expectedStatusCodes": [200]
+          }
+        },
+        {
+          "name": "tournament_winnings",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/tournament/winnings",
+            "params": {},
+            "headers": { "Content-Type": "application/json" },
+            "expectedStatusCodes": [200]
+          }
+        },
+        {
+          "name": "tournament_exit",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/tournament/exit",
+            "params": {},
+            "headers": { "Content-Type": "application/json" },
+            "expectedStatusCodes": [200]
+          }
+        }
+      ]
+    }
+  ]
+}
