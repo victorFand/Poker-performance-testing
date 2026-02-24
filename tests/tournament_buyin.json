@@ -1,0 +1,32 @@
+{
+  "scenarios": [
+    {
+      "name": "tournament_buyin",
+      "thresholds": {
+        "http_req_duration": [
+          "p(95)<2000"
+        ],
+        "http_req_failed": [
+          "rate<0.1"
+        ]
+      },
+      "steps": [
+        {
+          "name": "tournament_buyin",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/tournament/buy-in",
+            "params": {},
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "expectedStatusCodes": [
+              200
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

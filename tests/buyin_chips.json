@@ -1,0 +1,32 @@
+{
+  "scenarios": [
+    {
+      "name": "buyin_chips",
+      "thresholds": {
+        "http_req_duration": [
+          "p(95)<2000"
+        ],
+        "http_req_failed": [
+          "rate<0.1"
+        ]
+      },
+      "steps": [
+        {
+          "name": "buyin_chips",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/cash/adjust-chips",
+            "params": {},
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "expectedStatusCodes": [
+              200
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

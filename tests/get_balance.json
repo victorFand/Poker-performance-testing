@@ -1,0 +1,42 @@
+{
+  "scenarios": [
+    {
+      "name": "get_balance",
+      "thresholds": {
+        "http_req_duration": [
+          "p(95)<2000"
+        ],
+        "http_req_failed": [
+          "rate<0.1"
+        ]
+      },
+      "steps": [
+        {
+          "name": "get_balance",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/balance",
+            "params": {},
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "expectedStatusCodes": [
+              200
+            ]
+          }
+        }
+      ],
+      "phases": [
+        {
+          "duration": "1m",
+          "rps": 10
+        },
+        {
+          "duration": "2m",
+          "rps": 28
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "scenarios": [
+    {
+      "name": "credit_funds",
+      "thresholds": {
+        "http_req_duration": [
+          "p(95)<2000"
+        ],
+        "http_req_failed": [
+          "rate<0.1"
+        ]
+      },
+      "steps": [
+        {
+          "name": "credit_funds",
+          "location": "us-east-1",
+          "endpoint": {
+            "method": "POST",
+            "url": "/fps/api/v1/credit-funds",
+            "params": {},
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "expectedStatusCodes": [
+              200
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
